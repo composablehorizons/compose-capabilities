@@ -89,7 +89,15 @@ version = publishVersion
 mavenPublishing {
     publishToMavenCentral(automaticRelease = true, validateDeployment = false)
 
-    if (project.hasProperty("signingInMemoryKeyId")) {
+    val hasSigningKeys = listOf(
+        "signingInMemoryKeyId",
+        "signingInMemoryKeyPassword",
+        "signingInMemoryKey",
+    ).all { propertyName ->
+        providers.gradleProperty(propertyName).orNull?.isNotBlank() == true
+    }
+
+    if (hasSigningKeys) {
         signAllPublications()
     }
 
