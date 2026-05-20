@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v5
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Check library
+        run: ./gradlew --console=plain :compose-interaction-capabilities:check --stacktrace
+
+      - name: Compile demo targets
+        run: ./gradlew --console=plain :demo:compileDebugKotlinAndroid :demo:compileKotlinJvm :demo:compileKotlinJs :demo:compileKotlinWasmJs :demo:compileKotlinIosArm64 :demo:compileKotlinIosSimulatorArm64 --stacktrace
