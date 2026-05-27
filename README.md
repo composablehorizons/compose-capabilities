@@ -10,7 +10,7 @@ This is a small helper library until Compose media query APIs are stable and ava
 
 ```kotlin
 dependencies {
-    implementation("com.composables:compose-interaction-capabilities:1.0.0")
+    implementation("com.composables:compose-interaction-capabilities:1.1.0")
 }
 ```
 

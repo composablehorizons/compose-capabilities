@@ -14,7 +14,7 @@ plugins {
 
 val publishGroupId = "com.composables"
 val publishArtifactId = "compose-interaction-capabilities"
-val publishVersion = "1.0.0"
+val publishVersion = "1.1.0"
 val githubUrl = "github.com/composablehorizons/$publishArtifactId"
 val projectUrl = "https://github.com/composablehorizons/$publishArtifactId"
 val pomName = "Compose Interaction Capabilities"
