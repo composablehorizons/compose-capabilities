@@ -65,6 +65,7 @@ fun DemoApp() {
 
             CapabilityRow(label = "Touch", enabled = capabilities.hasTouch)
             CapabilityRow(label = "Pointer", enabled = capabilities.hasPointer)
+            CapabilityRow(label = "Stylus", enabled = capabilities.hasStylus)
             CapabilityRow(label = "Keyboard", enabled = capabilities.hasKeyboard)
 
             Spacer(Modifier.height(4.dp))
@@ -127,5 +128,5 @@ private fun CapabilityRow(
 }
 
 private fun InteractionCapabilities.toDebugString(): String {
-    return "InteractionCapabilities(hasTouch=$hasTouch, hasPointer=$hasPointer, hasKeyboard=$hasKeyboard)"
+    return "InteractionCapabilities(hasTouch=$hasTouch, hasPointer=$hasPointer, hasStylus=$hasStylus, hasKeyboard=$hasKeyboard)"
 }

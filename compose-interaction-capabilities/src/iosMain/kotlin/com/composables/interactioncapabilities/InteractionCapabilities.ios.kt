@@ -44,6 +44,7 @@ public actual fun currentInteractionCapabilities(): InteractionCapabilities {
     return InteractionCapabilities(
         hasTouch = true,
         hasPointer = false,
+        hasStylus = false,
         hasKeyboard = hasHardwareKeyboard,
     )
 }

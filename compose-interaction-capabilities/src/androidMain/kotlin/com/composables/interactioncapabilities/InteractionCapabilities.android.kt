@@ -17,20 +17,13 @@ public actual fun currentInteractionCapabilities(): InteractionCapabilities {
 }
 
 private fun Context.detectInteractionCapabilities(): InteractionCapabilities {
-    return runCatching {
-        InteractionCapabilities(
-            hasTouch = packageManager.hasTouchCapability(),
-            hasPointer = hasPointerDevice(),
-            hasKeyboard = hasHardwareKeyboard(),
-        )
-    }.getOrDefault(AndroidFallbackInteractionCapabilities)
+    return InteractionCapabilities(
+        hasTouch = packageManager.hasTouchCapability(),
+        hasPointer = hasPointerDevice(),
+        hasStylus = hasStylusDevice(),
+        hasKeyboard = hasHardwareKeyboard(),
+    )
 }
-
-private val AndroidFallbackInteractionCapabilities = InteractionCapabilities(
-    hasTouch = true,
-    hasPointer = false,
-    hasKeyboard = false,
-)
 
 private fun PackageManager.hasTouchCapability(): Boolean {
     return hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN) ||
@@ -38,15 +31,17 @@ private fun PackageManager.hasTouchCapability(): Boolean {
 }
 
 private fun hasPointerDevice(): Boolean {
-    return InputDevice.getDeviceIds()
-        .asSequence()
-        .mapNotNull(InputDevice::getDevice)
+    return currentInputDevices()
         .any { device ->
             device.supportsSource(InputDevice.SOURCE_MOUSE) ||
                 device.supportsSource(InputDevice.SOURCE_MOUSE_RELATIVE) ||
-                device.supportsSource(InputDevice.SOURCE_TOUCHPAD) ||
-                device.supportsSource(InputDevice.SOURCE_STYLUS)
+                device.supportsSource(InputDevice.SOURCE_TOUCHPAD)
         }
+}
+
+private fun hasStylusDevice(): Boolean {
+    return currentInputDevices()
+        .any { device -> device.supportsSource(InputDevice.SOURCE_STYLUS) }
 }
 
 private fun Context.hasHardwareKeyboard(): Boolean {
@@ -54,10 +49,14 @@ private fun Context.hasHardwareKeyboard(): Boolean {
         return true
     }
 
+    return currentInputDevices()
+        .any { device -> !device.isVirtual && device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC }
+}
+
+private fun currentInputDevices(): Sequence<InputDevice> {
     return InputDevice.getDeviceIds()
         .asSequence()
         .mapNotNull(InputDevice::getDevice)
-        .any { device -> device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC }
 }
 
 private fun InputDevice.supportsSource(source: Int): Boolean {

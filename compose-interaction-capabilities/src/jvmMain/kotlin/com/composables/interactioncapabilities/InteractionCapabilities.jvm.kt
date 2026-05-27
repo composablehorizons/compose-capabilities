@@ -18,6 +18,7 @@ private fun detectJvmInteractionCapabilities(): InteractionCapabilities {
         return InteractionCapabilities(
             hasTouch = false,
             hasPointer = false,
+            hasStylus = false,
             hasKeyboard = false,
         )
     }
@@ -25,6 +26,7 @@ private fun detectJvmInteractionCapabilities(): InteractionCapabilities {
     return InteractionCapabilities(
         hasTouch = false,
         hasPointer = hasPointerInput(),
+        hasStylus = false,
         hasKeyboard = hasKeyboardInput(),
     )
 }

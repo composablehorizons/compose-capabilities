@@ -18,6 +18,7 @@ public actual fun currentInteractionCapabilities(): InteractionCapabilities {
     return InteractionCapabilities(
         hasTouch = coarsePointer,
         hasPointer = finePointer,
+        hasStylus = false,
         hasKeyboard = true,
     )
 }

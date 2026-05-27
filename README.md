@@ -34,11 +34,12 @@ fun Component() {
 - Web and Wasm use browser media queries:
   - `hasTouch = matchMedia("(any-pointer: coarse)").matches`
   - `hasPointer = matchMedia("(any-pointer: fine)").matches`
+  - `hasStylus = false`
   - `hasKeyboard = true`
   - Compose state updates when the media query result changes.
-- JVM Desktop uses AWT to detect headless environments and pointer availability. `hasTouch` remains `false` because standard JVM/AWT does not expose a reliable touch capability query. `hasKeyboard` reports whether desktop keyboard input is available through AWT, not a low-level hardware inventory.
-- Android checks `PackageManager` for touch support and `InputDevice`/configuration for pointer and keyboard devices. The conservative baseline is touch-first.
-- iOS returns `hasTouch = true`, `hasPointer = false`, and uses `GCKeyboard` to report whether a hardware keyboard is currently connected. Pointer remains conservative because iOS/iPadOS exposes pointer interactions and events, not a reliable public connected-pointer query for this tiny Compose-only API.
+- JVM Desktop uses AWT to detect headless environments and pointer availability. `hasTouch` and `hasStylus` remain `false` because standard JVM/AWT does not expose reliable touch or stylus capability queries. `hasKeyboard` reports whether desktop keyboard input is available through AWT, not a low-level hardware inventory.
+- Android checks `PackageManager` for touch support and `InputDevice`/configuration for pointer, stylus, and keyboard devices. `hasPointer` is limited to mouse and touchpad-style pointer input; stylus is reported separately through `hasStylus`.
+- iOS returns `hasTouch = true`, `hasPointer = false`, `hasStylus = false`, and uses `GCKeyboard` to report whether a hardware keyboard is currently connected. Pointer and stylus remain conservative because iOS/iPadOS exposes interactions and events, not reliable public connected-device queries for this tiny Compose-only API.
 
 ## Targets
 

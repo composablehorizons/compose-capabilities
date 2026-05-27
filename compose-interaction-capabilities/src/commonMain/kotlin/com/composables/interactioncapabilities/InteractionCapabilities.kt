@@ -7,6 +7,7 @@ import androidx.compose.runtime.Stable
 public data class InteractionCapabilities(
     val hasTouch: Boolean,
     val hasPointer: Boolean,
+    val hasStylus: Boolean,
     val hasKeyboard: Boolean,
 )
 
